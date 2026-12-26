@@ -10,11 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <script>
-      // Apply the saved/system theme before first paint to avoid a flash.
+      // Light by default; apply a saved dark theme before first paint to avoid a flash.
       try {
-        const saved = localStorage.getItem('theme')
-        const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-        document.documentElement.classList.toggle('dark', dark)
+        document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark')
       } catch {}
     </script>
   </head>
